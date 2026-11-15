@@ -37,7 +37,7 @@ def LDFBsyn(y,fb):
    #Low Delay synthesis filter bank.
    #Arguments: y: 2-d array of blocks of subbands, of shape (N, # of blokcs)
    #returns xr, the reconstructed signal, a 1-d array.   
-   
+   N=y.shape[0]  #number of subbands (was an undefined global N)
    Fa=symFmatrix(fb[0:int(1.5*N)])
    #invert Fa matrix for synthesis after removing last dim:
    Fs=np.linalg.inv(Fa[:,:,0])
