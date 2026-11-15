@@ -19,7 +19,7 @@ from scipy.optimize import minimize
 from optimfuncMDCT import optimfuncMDCT
 
 x0 = np.random.random(6)
-xmin = minimize(optimfuncMDCT, x0)
+xmin = minimize(optimfuncMDCT, x0, args=(4,))  #N=4 subbands
 x=xmin.x
 print (x)
 
