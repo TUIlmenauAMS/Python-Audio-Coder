@@ -25,6 +25,8 @@ postffile=name+'postf.wav'
 maskingthresholdfile=name+'mT.wav'
 print("Masking Threshold file name:", maskingthresholdfile)
 fs, mTbarkquantflattenedout = wav.read(maskingthresholdfile)
+if mTbarkquantflattenedout.ndim==1: #mono file: add channels dimension
+  mTbarkquantflattenedout=np.expand_dims(mTbarkquantflattenedout,axis=1)
 try:
   channels=xpref.shape[1] #number of channels, 2 for stereo (2 columns in x)
 except IndexError:
