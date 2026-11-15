@@ -36,8 +36,8 @@ def MDCT_psayac_quant_enc(x,fs,fb,N, nfilts=64,quality=100):
    #Quantization of MDCT subbands:
 
    print("Computing MDCT for sound file,")
-   #Sine window:
-   fb=np.sin(np.pi/(2*N)*(np.arange(int(1.5*N))+0.5))
+   #MDCT window: use the window fb passed in by the caller (audio_encoder.py);
+   #it was overwritten here with the sine window, so a changed window had no effect
    #MDCT analysis filter bank:
    y=MDCTanafb(x,N,fb)
    M=y.shape[1] #number of blocks in the signal
