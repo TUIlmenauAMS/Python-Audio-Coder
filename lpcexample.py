@@ -12,7 +12,7 @@ sound(2**15*x,fs)
 L=10 #predictor lenth
 len0 = np.max(np.size(x))
 e = np.zeros(np.size(x)) #prediction error variable initialization
-blocks = np.int(np.floor(len0/640)) #total number of blocks
+blocks = int(np.floor(len0/640)) #total number of blocks
 state = np.zeros(L) #Memory state of prediction filter
 #Building our Matrix A from blocks of length 640 samples and process:
 h=np.zeros((blocks,L)) #initialize pred. coeff memory
