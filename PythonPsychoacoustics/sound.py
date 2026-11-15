@@ -1,7 +1,10 @@
 #Module for sound playback functions for pylab
 #Gerald Schuller, October 9, 2013
 
-import pyaudio
+try:
+   import pyaudio
+except ImportError: #e.g. on Google Colab, which has no sound card
+   pyaudio=None
 import struct
 from numpy import clip
 import numpy as np
@@ -11,7 +14,18 @@ stream=[]
 
 def sound(audio,  samplingRate):
   #funtion to play back an audio signal, in array "audio"
-    import pyaudio
+    if pyaudio is None:
+       #pyaudio is not installed (e.g. Google Colab): in a notebook, show an audio player instead
+       try:
+          from IPython import get_ipython
+          from IPython.display import Audio, display
+          if get_ipython() is not None:
+             display(Audio(np.clip(audio,-2**15,2**15-1).T/2.0**15, rate=int(samplingRate), normalize=False))
+             return
+       except ImportError:
+          pass
+       print("sound(): pyaudio is not installed, no playback")
+       return
     if len(audio.shape)==2:
        channels=audio.shape[1]
        print("Stereo")
@@ -28,7 +42,7 @@ def sound(audio,  samplingRate):
                     
     #Clipping to avoid overloading the sound device:
     audio=np.clip(audio,-2**15,2**15-1)
-    sound = (audio.astype(np.int16).tostring())
+    sound = (audio.astype(np.int16).tobytes())
     stream.write(sound)
 
     # close stream and terminate audio object
@@ -103,6 +117,8 @@ def record(time, Fs):
    RATE = Fs  #Sampling Rate in Hz
    RECORD_SECONDS = time;
 
+   if pyaudio is None:
+      raise ImportError("record() needs pyaudio (not available on Google Colab)")
    p = pyaudio.PyAudio()
 
    a = p.get_device_count()
